@@ -1,0 +1,36 @@
+(venv) PS C:\Users\Gebruiker\Downloads\Projet SDN\Atlas_kit_etudiants\atlas-etudiants> python routeur.py lire
+>> python routeur.py creer
+>> python routeur.py verifier
+>> python routeur.py netconf
+>> python routeur.py supprimer
+Routeur : Cat8000V
+Interface            Adresse                      Active     Description
+GigabitEthernet1     10.10.20.48/255.255.255.0    True       MANAGEMENT INTERFACE - DON'T TOUCH ME
+GigabitEthernet2     N/A                          False      Network Interface
+GigabitEthernet3     N/A                          False      Network Interface
+Loopback0            10.0.0.1/255.255.255.255     True       
+Loopback107          10.100.7.1/255.255.255.255   True       Projet Atlas - etudiant E07
+Loopback187 : créée (mode Plan B)
+Vérification : Loopback187 10.100.87.1/255.255.255.255 (mode Plan B)
+<?xml version="1.0" encoding="UTF-8"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:5b1d0c3e-plan-b">
+  <data>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface>
+        <name>Loopback107</name>
+        <description>Projet Atlas - etudiant E07</description>
+        <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
+        <enabled>true</enabled>
+        <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+          <address>
+            <ip>10.100.7.1</ip>
+            <netmask>255.255.255.255</netmask>
+          </address>
+        </ipv4>
+        <ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+      </interface>
+    </interfaces>
+  </data>
+</rpc-reply>
+
+Loopback187 : supprimée (mode Plan B)
