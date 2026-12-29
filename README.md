@@ -1,6 +1,6 @@
 # Projet Atlas – Outil d'orchestration (`atlas.py`)
 
-Outil CLI NetOps pour l'étudiant **E87** (`Loopback187`, tenant `Atlas-E87`) réunissant les niveaux 1 à 4 (Catalyst Center, IOS XE RESTCONF/NETCONF, Cisco ACI) avec prise en charge du mode Plan B[cite: 1, 2, 4].
+Outil CLI NetOps pour l'étudiant **E87** (`Loopback187`, tenant `Atlas-E87`) réunissant les niveaux 1 à 4 (Catalyst Center, IOS XE RESTCONF/NETCONF, Cisco ACI) avec prise en charge du mode Plan B.
 
 ## Installation
 
@@ -12,9 +12,9 @@ pip install -r requirements.txt
 
 ## Configuration (`.env`)
 
-1. Copier `.env.exemple` vers `.env` (jamais versionné dans Git)[cite: 1, 2].
-2. Renseigner les identifiants des sandboxes et `ETUDIANT=E87`[cite: 2].
-3. Pour activer le secours hors ligne : `PLAN_B=1` dans `.env`[cite: 2].
+1. Copier `.env.exemple` vers `.env` (jamais versionné dans Git).
+2. Renseigner les identifiants des sandboxes et `ETUDIANT=E87`.
+3. Pour activer le secours hors ligne : `PLAN_B=1` dans `.env`.
 
 ## Commandes
 
@@ -47,4 +47,4 @@ pytest -v
 ## Vérification Git
 
 - Aucun mot de passe ni fichier `.env` dans le dépôt.
-- Ressources de test (`Loopback187`, `Atlas-E87`) nettoyées après les essais[cite: 1].
+- Ressources de test (`Loopback187`, `Atlas-E87`) nettoyées après les essais.

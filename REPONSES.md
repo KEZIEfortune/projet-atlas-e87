@@ -99,7 +99,7 @@ Trois champs notables : `hostname`, `managementIpAddress`, `softwareVersion` (au
    ## Niveau 3 : Configurer un routeur IOS XE par API (RESTCONF / NETCONF)
 
 ### Question 1 : Quels codes HTTP renvoie `creer` au 1er puis au 2e appel ?
-- **1er appel** : `HTTP 201 Created`, car la ressource (l'interface `Loopback107` n'existait pas encore et a été créée.
+- **1er appel** : `HTTP 201 Created`, car la ressource (l'interface `Loopback187` n'existait pas encore et a été créée.
 - **2e appel** : `HTTP 204 No Content`, car la ressource existait déjà et la requête `PUT` l'a remplacée de manière idempotente sans renvoyer de corps de réponse.
 
 ### Question 2 : Quelle est la différence entre `PUT`, `PATCH` et `POST` ?
@@ -126,7 +126,7 @@ show running-config interface Loopback107
 ## Niveau 4 · Datacenter SDN avec ACI
 
 ### Question 1 : Lancez `deployer` deux fois : que se passe-t-il ? Pourquoi est-ce une qualité ?
-Le deuxième appel renvoie aussi un **HTTP 200** sans créer de doublon ni générer d'erreur : le tenant `Atlas-E07` et ses objets restent exactement dans le même état. C'est une qualité appelée **idempotence** : on peut relancer le script autant de fois que nécessaire pour garantir l'état souhaité du réseau sans rien casser.
+Le deuxième appel renvoie aussi un **HTTP 200** sans créer de doublon ni générer d'erreur : le tenant `Atlas-E87` et ses objets restent exactement dans le même état. C'est une qualité appelée **idempotence** : on peut relancer le script autant de fois que nécessaire pour garantir l'état souhaité du réseau sans rien casser.
 
 ### Question 2 : Quel EPG fournit le contrat, lequel le consomme ? Que se passe-t-il pour un flux HTTP de `web` vers `db` ?
 * L'EPG **`db`** **fournit** (`fvRsProv`) le contrat `web-vers-db`.
@@ -134,7 +134,7 @@ Le deuxième appel renvoie aussi un **HTTP 200** sans créer de doublon ni gén�
 * Un flux **HTTP** (TCP 80/443) de `web` vers `db` est **bloqué** : par défaut, ACI applique une politique de liste blanche (*whitelist*) et le contrat `web-vers-db` n'autorise que le filtre `postgresql` (TCP **5432**).
 
 ### Question 3 : Ouvrez l'interface web de l'APIC et retrouvez votre tenant : quel lien voyez-vous entre l'objet de l'interface et votre JSON ?
-Chaque élément affiché dans l'interface web de l'APIC (Tenant `Atlas-E07`, VRF `vrf-prod`, Bridge Domain `bd-boutique`, Application Profile `boutique`, EPGs `web`/`db`, contrat `web-vers-db`) correspond exactement à une classe et une hiérarchie parent/enfant (`children`) du modèle d'objets JSON envoyé sur `/api/mo/uni.json`. L'interface web est simplement une vue graphique de ce même arbre d'objets.
+Chaque élément affiché dans l'interface web de l'APIC (Tenant `Atlas-E87`, VRF `vrf-prod`, Bridge Domain `bd-boutique`, Application Profile `boutique`, EPGs `web`/`db`, contrat `web-vers-db`) correspond exactement à une classe et une hiérarchie parent/enfant (`children`) du modèle d'objets JSON envoyé sur `/api/mo/uni.json`. L'interface web est simplement une vue graphique de ce même arbre d'objets.
 
 ### Question 4 : Comparez avec le niveau 3 : ici, on décrit une intention ou on configure des équipements ?
 * Au **niveau 3** (IOS XE / RESTCONF / NETCONF), on configure **un équipement précis** (le routeur `Cat8000V`, interface `Loopback107`).
