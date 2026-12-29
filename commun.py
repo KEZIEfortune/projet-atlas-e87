@@ -16,7 +16,7 @@ load_dotenv(DOSSIER / ".env")
 PLAN_B = os.getenv("PLAN_B", "0") == "1"
 VERIFIER_TLS = os.getenv("VERIFIER_TLS", "0") == "1"
 ETUDIANT = os.getenv("ETUDIANT", "E00")  # code de l'étudiant : E01, E02…
-DELAI = 15  # secondes avant d'abandonner une requête
+DELAI = 45# secondes avant d'abandonner une requête
 
 if not VERIFIER_TLS:
     # Les sandboxes présentent des certificats que le poste ne reconnaît pas :
