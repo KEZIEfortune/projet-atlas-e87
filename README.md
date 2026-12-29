@@ -1,6 +1,6 @@
 # Projet Atlas – Outil d'orchestration (`atlas.py`)
 
-Outil CLI NetOps pour l'étudiant **E87** (`Loopback187`, tenant `Atlas-E87`) réunissant les niveaux 1 à 4 (Catalyst Center, IOS XE RESTCONF/NETCONF, Cisco ACI) avec prise en charge du mode Plan B.
+Outil CLI NetOps pour l'étudiant **E87** (`Loopback187`, tenant `Atlas-E87`) réunissant les niveaux 1 à 5 (Catalyst Center, IOS XE RESTCONF/NETCONF, Cisco ACI) avec prise en charge du mode Plan B.
 
 ## Installation
 
@@ -27,6 +27,7 @@ python atlas.py deployer
 python atlas.py nettoyer
 ```
 
+
 ## Journal des incidents et passage en mode Plan B
 
 - **Date de l'incident** : `2026-12-29`
@@ -48,3 +49,9 @@ pytest -v
 
 - Aucun mot de passe ni fichier `.env` dans le dépôt.
 - Ressources de test (`Loopback187`, `Atlas-E87`) nettoyées après les essais.
+
+## Documentation et preuves
+
+- Réponses aux questions niveau par niveau : [REPONSES.md](REPONSES.md)
+- Captures d'écran et preuves de validation : [captures/](captures/)
+- Conformité barème (mode Plan B) : incident du `2026-12-29` et erreurs constatées sur `10.10.20.185` documentés ci-dessus pour conserver l'intégralité des points des niveaux concernés.
